@@ -39,10 +39,20 @@ Ce skill fait partie du plugin `audiar` (marketplace `audiar-ia`). Les scripts e
 
 ## Créer un projet
 
-1. Demander à l'utilisateur : nom du projet, dossier, thèmes (minuscules, chiffres, `_`, 20 caractères au plus), sous-projet éventuel.
+1. Entretien de démarrage. Poser en un seul message, sans autre préalable, au plus huit questions :
+   - nom du projet et dossier où le créer (proposer un nom court si l'utilisateur n'en donne pas) ;
+   - objet de l'étude et question principale ;
+   - pour qui : commanditaire, partenaires, destinataires ; code projet du programme de travail ;
+   - territoire et période étudiés ;
+   - données prévues : sources connues, données à demander à des partenaires ;
+   - productions attendues (note, atlas, cartes, tableau de bord, présentation) et échéances ;
+   - entretiens ou observations de terrain prévus (oui : option `--terrain`) ;
+   - autre chose à savoir (contraintes, documents de cadrage déjà reçus).
+   Déduire des réponses les thèmes de données (minuscules, chiffres, `_`, 20 caractères au plus) sans les demander. Ne pas demander s'il faut un sous-projet ou un dossier terrain, ni annoncer ce qui n'a pas été créé : terrain selon la réponse, sous-projet seulement si les réponses le suggèrent.
 2. Lancer `python "${CLAUDE_PLUGIN_ROOT}/scripts/creer_projet.py" "<dossier>" --nom "<nom>" --themes a,b [--sous-projet sujet] [--terrain]`.
-3. Compléter avec l'utilisateur : section « Projet » d'`AGENTS.md` (dont le code projet), sa section « Skills » (skills globaux utiles au projet, skills propres au projet), `02_methode/projet.md` (commande, référencement), `02_methode/regles_methode.md`, une ligne par source dans `01_data/index_donnees.md` avec sa sensibilité, les premières tâches de `06_pilotage/suivi_projet.md`.
+3. Remplir aussitôt, sans redemander d'accord, à partir des réponses : section « Projet » d'`AGENTS.md` (résumé court : objet, code projet, commanditaire, périmètre) ; `02_methode/projet.md` (commande, contexte, livrables, destinataires) ; `02_methode/regles_methode.md` (périmètre géographique et temporel) ; `01_data/index_donnees.md` (une ligne par source connue, avec sa sensibilité) ; `06_pilotage/suivi_projet.md` (premières tâches et échéances, demandes de données, questions ouvertes). Ce qui n'est pas connu reste « à compléter ». Proposer ensuite la section « Skills » d'`AGENTS.md` d'après les productions attendues.
 4. Lancer `python "${CLAUDE_PLUGIN_ROOT}/scripts/verifier_projet.py" "<dossier>"` : 0 erreur attendue.
+5. Dire à l'utilisateur d'ouvrir une nouvelle session Claude Code dans le dossier du projet pour y travailler : c'est là qu'`AGENTS.md` est lu et que le contrôle de fin de réponse s'applique. Le contrôle vérifie le dossier dans lequel la session est ouverte, pas un projet créé ailleurs depuis cette session.
 
 Le plugin fournit aussi un contrôle de fin de session (hook « Stop » de Claude Code, `hooks/hooks.json`) qui, à la fin de chaque réponse de l'agent, lance `completer_index.py` puis la vérification. Il ne pose rien dans le projet. Silencieux si tout est en ordre, et dans tout dossier qui n'est pas un projet à l'organisation type ; sinon les erreurs reviennent à l'agent, qui corrige avant de rendre la main ; au second passage, il laisse finir et prévient l'utilisateur.
 

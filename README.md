@@ -31,7 +31,7 @@ Pour essayer sans installer, après avoir cloné le dépôt : `claude --plugin-d
 
 ## Utilisation
 
-Demander à l'agent : « crée un nouveau projet d'étude avec l'organisation type ». Le détail est dans `plugins/audiar/LISEZMOI.md` et `plugins/audiar/skills/projet-type-audiar/SKILL.md`. La page `plugins/audiar/reference/espace_travail_ia.html` présente l'organisation (à ouvrir dans un navigateur).
+Demander à l'agent : « crée un nouveau projet d'étude avec l'organisation type ». Il pose d'abord quelques questions sur le projet (objet, commanditaire, territoire, données, productions attendues), puis crée l'arborescence et remplit les premiers fichiers. Ouvrir ensuite une session Claude Code dans le dossier du projet : c'est là qu'`AGENTS.md` est lu et que le contrôle de fin de réponse s'applique. Le détail est dans `plugins/audiar/LISEZMOI.md` et `plugins/audiar/skills/projet-type-audiar/SKILL.md`. La page `plugins/audiar/reference/espace_travail_ia.html` présente l'organisation (à ouvrir dans un navigateur).
 
 ## Limites
 

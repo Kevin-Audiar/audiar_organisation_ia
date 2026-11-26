@@ -2,6 +2,12 @@
 
 La version courante est dans le fichier `VERSION`. Chaque projet note dans `AGENTS.md` la version avec laquelle il a été créé ; `verifier_projet.py` avertit quand elle diffère de celle du skill installé.
 
+## 2.1.0 (novembre 2026)
+
+- Entretien de démarrage : à la création, l'agent pose en un message au plus huit questions (objet, commanditaire, territoire, données, productions, terrain…), déduit les thèmes, crée le projet et remplit aussitôt `AGENTS.md`, `projet.md`, `regles_methode.md`, `index_donnees.md` et `suivi_projet.md`, sans redemander d'accord ; ce qui n'est pas connu reste « à compléter ».
+- L'agent ne demande plus s'il faut un sous-projet ou un dossier terrain : terrain selon la réponse sur les entretiens.
+- Après la création, l'agent invite à ouvrir une session dans le dossier du projet : le contrôle de fin de réponse vérifie le dossier de la session.
+
 ## 2.0.0 (novembre 2026, exploration)
 
 - Empaquetage en plugin Claude Code `audiar` (marketplace local `audiar-ia`) : chemin des scripts fourni par `${CLAUDE_PLUGIN_ROOT}`, plus de chemin d'installation fixe.

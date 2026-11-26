@@ -1,6 +1,6 @@
 {
   "name": "audiar",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Organisation type des projets d'étude Audiar : arborescence, index, suivi des productions, contrôle automatique de fin de réponse.",
   "author": { "name": "Audiar" }
 }
