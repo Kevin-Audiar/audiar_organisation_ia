@@ -67,7 +67,8 @@ def main() -> int:
     a = p.parse_args()
 
     racine = Path(a.dossier).resolve()
-    if racine.exists() and any(racine.iterdir()) and not a.completer:
+    # Dossier « vide » : seuls des fichiers cachés (.claude/, .git/…), comme à l'ouverture d'une session dans le dossier.
+    if racine.exists() and any(not x.name.startswith(".") for x in racine.iterdir()) and not a.completer:
         print(f"Le dossier {racine} n'est pas vide : relancer avec --completer pour ajouter ce qui manque sans rien écraser.")
         return 1
     themes = [t.strip() for t in a.themes.split(",") if t.strip()]
