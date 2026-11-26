@@ -1,0 +1,12 @@
+{
+  "name": "audiar-ia",
+  "owner": { "name": "Audiar" },
+  "metadata": { "description": "Outils IA partagés de l'Audiar : organisation type des projets d'étude." },
+  "plugins": [
+    {
+      "name": "audiar",
+      "source": "./plugins/audiar",
+      "description": "Organisation type des projets d'étude Audiar (skill projet-type-audiar) et contrôle de fin de réponse."
+    }
+  ]
+}
