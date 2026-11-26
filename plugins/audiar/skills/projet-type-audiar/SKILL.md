@@ -39,7 +39,7 @@ Ce skill fait partie du plugin `audiar` (marketplace `audiar-ia`). Les scripts e
 
 ## Créer un projet
 
-1. Entretien de démarrage. Poser en un seul message, sans autre préalable, au plus huit questions :
+1. Entretien de démarrage. Poser en un seul message, sans autre préalable, au plus neuf questions :
    - nom du projet (proposer un nom court si l'utilisateur n'en donne pas). Le dossier du projet est celui où la session est ouverte, s'il est vide ou ne contient que des fichiers cachés : ne pas le demander. Sinon seulement, demander où créer le projet ;
    - objet de l'étude et question principale ;
    - pour qui : commanditaire, partenaires, destinataires ; code projet du programme de travail ;
@@ -47,8 +47,9 @@ Ce skill fait partie du plugin `audiar` (marketplace `audiar-ia`). Les scripts e
    - données prévues : sources connues, données à demander à des partenaires ;
    - productions attendues (note, atlas, cartes, tableau de bord, présentation) et échéances ;
    - entretiens ou observations de terrain prévus (oui : option `--terrain`) ;
+   - rangement des données : par thème (sujet d'analyse : `emploi` réunit Urssaf et GIP-MDS, `entreprises` contient Sirene) ou par source (`urssaf`, `gip_mds`, `sirene`). Proposer les deux noms de dossiers déduits des réponses, pour que l'utilisateur choisisse ;
    - autre chose à savoir (contraintes, documents de cadrage déjà reçus).
-   Déduire des réponses les thèmes de données (minuscules, chiffres, `_`, 20 caractères au plus) sans les demander. Ne pas demander s'il faut un sous-projet ou un dossier terrain, ni annoncer ce qui n'a pas été créé : terrain selon la réponse, sous-projet seulement si les réponses le suggèrent.
+   Selon le rangement choisi, les dossiers de données portent un nom de thème ou de source (minuscules, chiffres, `_`, 20 caractères au plus) ; dans la suite, `<theme>` désigne ce nom. Noter le choix dans la section « Projet » d'`AGENTS.md`. Sans réponse, ranger par thème. Ne pas demander s'il faut un sous-projet ou un dossier terrain, ni annoncer ce qui n'a pas été créé : terrain selon la réponse, sous-projet seulement si les réponses le suggèrent.
 2. Lancer `python "${CLAUDE_PLUGIN_ROOT}/scripts/creer_projet.py" "<dossier>" --nom "<nom>" --themes a,b [--sous-projet sujet] [--terrain]`.
 3. Remplir aussitôt, sans redemander d'accord, à partir des réponses : section « Projet » d'`AGENTS.md` (résumé court : objet, code projet, commanditaire, périmètre) ; `02_methode/projet.md` (commande, contexte, livrables, destinataires) ; `02_methode/regles_methode.md` (périmètre géographique et temporel) ; `01_data/index_donnees.md` (une ligne par source connue, avec sa sensibilité) ; `06_pilotage/suivi_projet.md` (premières tâches et échéances, demandes de données, questions ouvertes). Ce qui n'est pas connu reste « à compléter ». Proposer ensuite la section « Skills » d'`AGENTS.md` d'après les productions attendues.
 4. Lancer `python "${CLAUDE_PLUGIN_ROOT}/scripts/verifier_projet.py" "<dossier>"` : 0 erreur attendue.

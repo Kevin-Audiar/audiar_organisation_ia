@@ -158,7 +158,7 @@ pre.md { margin: 0; overflow-x: auto; background: var(--encadre); color: var(--e
         <li><div class="ligne"><span class="nm">CLAUDE.md</span><span class="ds">Une seule ligne, <code>@AGENTS.md</code>&nbsp;: Claude Code lit ce fichier et non <code>AGENTS.md</code>.</span></div></li>
         <li><div class="ligne"><span class="nm">.claude/settings.json</span><span class="ds">Contrôle automatique pour Claude Code, à la fin de chaque réponse de l'agent.</span></div></li>
         <li>
-          <div class="ligne"><span class="nm dossier">01_data/</span><span class="ds">Données, rangées par thème.</span></div>
+          <div class="ligne"><span class="nm dossier">01_data/</span><span class="ds">Données, rangées par thème ou par source, au choix du projet.</span></div>
           <ul>
             <li><div class="ligne"><span class="nm" style="--d:1">index_donnees.md<span class="etiquette">Index</span></span><span class="ds">Une ligne par source&nbsp;: producteur, millésime, licence, métadonnées, sensibilité (<b>ouverte</b> ou <b>potentiellement sensible</b>&nbsp;: fermée ou payante, traitée seulement après accord).</span></div></li>
             <li><div class="ligne"><span class="nm" style="--d:1">&lt;projet&gt;.qgz</span><span class="ds">Projet QGIS, à cet endroit pour garder valides ses chemins relatifs.</span></div></li>
@@ -223,7 +223,7 @@ pre.md { margin: 0; overflow-x: auto; background: var(--encadre); color: var(--e
     <div class="encadres">
       <section class="encadre">
         <h3>Un nom de thème relie tout</h3>
-        <p>Le même nom court se retrouve dans chaque dossier&nbsp;: tout ce qui concerne un sujet se trouve sans chercher.</p>
+        <p>Le même nom court se retrouve dans chaque dossier&nbsp;: tout ce qui concerne un sujet se trouve sans chercher. Ce nom est un thème (<code>emploi</code>) ou une source (<code>urssaf</code>), selon le rangement choisi au démarrage.</p>
         <ul class="puces">
           <li>brut/<b>navettes</b></li>
           <li>traite/<b>navettes</b></li>

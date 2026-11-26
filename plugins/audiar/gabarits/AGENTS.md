@@ -10,6 +10,7 @@ Point d'entrée du projet pour tout agent (Claude Code, Codex…) et tout collè
 - Commanditaire et partenaires : à compléter (lettre de commande dans `02_methode/cadrage/`).
 - État au {{DATE}} : projet créé (tâches et journal dans `06_pilotage/suivi_projet.md`).
 - Version de l'organisation type : {{VERSION}} (skill `projet-type-audiar`, journal des changements `CHANGELOG.md` du skill).
+- Rangement des données : par thème (sujets d'analyse) ou par source : à compléter. Le nom choisi sert de `<theme>` dans tous les dossiers.
 - Données de référence dans PostgreSQL : non (sinon, indiquer la base et le schéma).
 - Sous-projets : aucun.
 
@@ -55,7 +56,7 @@ L'organisation type est une base, pas un carcan. Un dossier ou sous-dossier prop
 3. Source « potentiellement sensible » dans `index_donnees.md` (données fermées ou payantes) : demander l'accord de l'utilisateur avant tout traitement.
 4. Avant d'exploiter un thème : lire `01_data/metadonnees/<theme>/notes_usage.md`, puis les guides en `.md` plutôt qu'en PDF (revenir au PDF si un tableau converti paraît incohérent). Convertir un nouveau PDF avec `markitdown fichier.pdf -o fichier.md` et garder les deux.
 5. `01_data/brut/` et `02_methode/cadrage/` contiennent des fichiers reçus : ne jamais les modifier, renommer ni supprimer. Nouvelle livraison ou nouveau millésime : nouveau fichier avec son millésime dans le nom, l'ancien va dans `99_archives/` après accord de l'utilisateur, la ligne d'`index_donnees.md` est mise à jour.
-6. Un même nom de thème, court, relie `01_data/brut`, `traite`, `analyse`, `metadonnees` et `04_code`. Le chemin complet reste sous 260 caractères. Code qui croise plusieurs thèmes : `04_code/<langage>/_synthese/`.
+6. Un même nom de thème (ou de source, selon le rangement choisi), court, relie `01_data/brut`, `traite`, `analyse`, `metadonnees` et `04_code`. Le chemin complet reste sous 260 caractères. Code qui croise plusieurs thèmes : `04_code/<langage>/_synthese/`.
 7. `01_data/traite/<theme>/` contient `tables/` (CSV, XLSX) et `geo/` (GPKG, SHP). Ce ne sont pas des productions : ils ne vont pas dans le suivi.
 8. `05_productions` : `dataviz/`, `cartes/`, `tableaux_bord/` se régénèrent par script ; `redaction_publications/` et `presentations/` sont faits à la main, en versions successives.
 9. Nommage `AAAA_MM_sujet_vNN`, sans accents ni espaces. Une seule version de référence par livrable ; les anciennes vont dans `99_archives/`.

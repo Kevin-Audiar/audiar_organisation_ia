@@ -2,6 +2,10 @@
 
 La version courante est dans le fichier `VERSION`. Chaque projet note dans `AGENTS.md` la version avec laquelle il a été créé ; `verifier_projet.py` avertit quand elle diffère de celle du skill installé.
 
+## 2.2.0 (novembre 2026)
+
+- Rangement des données au choix : l'entretien de démarrage demande s'il faut ranger les données par thème (sujet d'analyse, plusieurs sources par dossier) ou par source, en proposant les noms de dossiers déduits des réponses. Le choix est noté dans la section « Projet » d'`AGENTS.md` ; par défaut, par thème.
+
 ## 2.1.1 (novembre 2026)
 
 - Démarrage dans le dossier du projet : si la session est ouverte dans un dossier vide (ou ne contenant que des fichiers cachés comme `.claude/`), c'est le dossier du projet ; l'agent ne le demande pas et n'invite plus à rouvrir une session. `creer_projet.py` accepte un tel dossier.
