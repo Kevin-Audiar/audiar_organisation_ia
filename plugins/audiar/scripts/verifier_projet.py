@@ -15,13 +15,14 @@ import re
 import sys
 from pathlib import Path
 
+# Types de rendus de 05_productions ; chacun est rangé en miroir de 01_data : <type>/<theme>/[<sous_theme>/]<production>.
+TYPES_PRODUCTION = ("dataviz", "cartes", "tableaux_bord", "redaction_publications", "presentations")
 # Arborescence attendue (reprise par creer_projet.py : une seule source).
 DOSSIERS = [
     "01_data/brut", "01_data/traite", "01_data/analyse", "01_data/metadonnees",
     "02_methode/cadrage", "03_benchmark",
     "04_code/sql", "04_code/python", "04_code/qgis",
-    "05_productions/dataviz", "05_productions/cartes", "05_productions/tableaux_bord",
-    "05_productions/redaction_publications", "05_productions/presentations",
+    *[f"05_productions/{t}" for t in TYPES_PRODUCTION],
     "06_pilotage", "99_archives",
 ]
 INDEX = {
@@ -61,7 +62,7 @@ SOUS_DOSSIERS_SOCLE = {
     "01_data": {"brut", "traite", "analyse", "metadonnees", "terrain_entretiens"},
     "02_methode": {"cadrage"},
     "04_code": {"sql", "python", "qgis"},
-    "05_productions": {"dataviz", "cartes", "tableaux_bord", "redaction_publications", "presentations"},
+    "05_productions": set(TYPES_PRODUCTION),
 }
 DOSSIERS_RACINE_SOCLE = {"01_data", "02_methode", "03_benchmark", "04_code", "05_productions", "06_pilotage", "99_archives"}
 DOSSIERS_TRANSVERSAUX = {"_synthese"}
@@ -218,6 +219,44 @@ def verifier_themes(racine: Path, r: Rapport) -> set[str]:
             if p.name not in themes | DOSSIERS_TRANSVERSAUX:
                 r.avert(f"04_code/{langage}/{p.name}/ ne correspond à aucun thème de 01_data (ni à _synthese)")
     return themes
+
+
+def themes_donnees(racine: Path) -> set[str]:
+    """Thèmes (ou sources) de 01_data : noms des dossiers de brut, traite, analyse et metadonnees."""
+    return {p.name for d in ("brut", "traite", "analyse", "metadonnees") for p in sous_dossiers(racine / "01_data" / d)}
+
+
+def nom_production(parties: tuple[str, ...], themes: set[str]) -> str:
+    """Nom de la production d'un fichier de 05_productions/<type>/, d'après son chemin sous <type>/ (dossiers, puis fichier).
+
+    Premier élément qui suit le nommage AAAA_MM_sujet_vNN (dossier, ou nom du fichier sans extension), à n'importe
+    quelle profondeur. À défaut, comme avant le miroir : dossier de premier niveau, sinon nom du fichier,
+    après le dossier de thème ou _synthese.
+    """
+    elements = [*parties[:-1], Path(parties[-1]).stem]
+    for e in elements:
+        if NOM_PRODUCTION.match(e):
+            return e
+    if len(parties) > 1 and parties[0] in themes | DOSSIERS_TRANSVERSAUX:
+        elements = elements[1:]
+    return elements[0]
+
+
+def verifier_miroir_productions(racine: Path, r: Rapport, themes: set[str]) -> None:
+    """Rendus en miroir de 01_data : 05_productions/<type>/<theme>/[<sous_theme>/]<production>.
+    Avertissements seulement : un projet resté à plat (production posée dans <type>/) reste valable."""
+    for type_ in TYPES_PRODUCTION:
+        for enfant in sous_dossiers(racine / "05_productions" / type_) + sorted(
+                f for f in (racine / "05_productions" / type_).glob("*") if f.is_file()):
+            rel = enfant.relative_to(racine).as_posix()
+            if enfant.name.startswith(("~$", ".")) or (enfant.is_dir() and enfant.name in themes | DOSSIERS_TRANSVERSAUX):
+                continue
+            if enfant.is_file() or NOM_PRODUCTION.match(enfant.name):
+                r.avert(f"{rel} : production posée dans {type_}/ ; la ranger dans 05_productions/{type_}/<theme>/ "
+                        "(ou _synthese/ si elle croise plusieurs thèmes)")
+            else:
+                r.avert(f"{rel}/ : ni un thème de 01_data ni _synthese ; si c'est une production, la ranger dans "
+                        f"05_productions/{type_}/<theme>/, sinon nommer ce dossier d'après un thème")
 
 
 def verifier_index_donnees(racine: Path, r: Rapport) -> None:
@@ -427,13 +466,14 @@ def verifier_fichiers(racine: Path, r: Rapport) -> None:
 def verifier(racine: Path) -> Rapport:
     r = Rapport()
     verifier_structure(racine, r)
-    verifier_themes(racine, r)
+    themes = verifier_themes(racine, r)
     verifier_index_donnees(racine, r)
     verifier_terrain(racine, r)
     verifier_ecarts(racine, r)
     verifier_methode(racine, r)
     verifier_version(racine, r)
     verifier_suivi(racine, r)
+    verifier_miroir_productions(racine, r, themes)
     verifier_suivi_projet(racine, r)
     verifier_fichiers(racine, r)
     return r

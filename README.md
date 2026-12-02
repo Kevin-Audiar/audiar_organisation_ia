@@ -16,6 +16,8 @@ Organisation type des projets d'étude de l'Audiar conduits avec un agent IA : a
 
 L'organisation est une base : un projet peut ajouter ses propres dossiers, à condition de les déclarer dans `AGENTS.md`.
 
+Les rendus de `05_productions` sont rangés en miroir de `01_data` : `05_productions/<type>/<theme>/<sous_theme>/<production>/` (sous-thème facultatif, `<type>/_synthese/` pour un rendu qui croise plusieurs thèmes).
+
 ## Installation (Claude Code)
 
 Prérequis : Claude Code à jour, Python 3.10 ou plus récent (commande `python`).
@@ -28,6 +30,17 @@ claude plugin install audiar@audiar-ia
 Dans une session, les commandes équivalentes sont `/plugin marketplace add Kevin-Audiar/audiar_organisation_ia` puis `/plugin install audiar@audiar-ia`. Ouvrir ensuite une nouvelle session : le skill `projet-type-audiar` est disponible.
 
 Pour essayer sans installer, après avoir cloné le dépôt : `claude --plugin-dir "<chemin du clone>/plugins/audiar"`.
+
+## Mise à jour
+
+Pour récupérer une nouvelle version du plugin (journal des changements : `plugins/audiar/CHANGELOG.md`) :
+
+```
+claude plugin marketplace update audiar-ia
+claude plugin update audiar@audiar-ia
+```
+
+Redémarrer ensuite Claude Code (nouvelle session). Les projets déjà créés ne sont pas modifiés.
 
 ## Utilisation
 

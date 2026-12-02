@@ -26,7 +26,8 @@ Ce skill fait partie du plugin `audiar` (marketplace `audiar-ia`). Les scripts e
   02_methode/         projet.md ; regles_methode.md ; notes_reflexion.md ; cadrage/
   03_benchmark/       _recap_benchmark.xlsx ; <sous-thème>/
   04_code/            sql/<theme>/ ; python/<theme>/ ; python/_synthese/ ; qgis/
-  05_productions/     suivi_productions.md ; dataviz/ cartes/ tableaux_bord/ redaction_publications/ presentations/
+  05_productions/     suivi_productions.md ; <type>/<theme>/<sous_theme>/<production>/ ; <type>/_synthese/
+                      <type> = dataviz cartes tableaux_bord redaction_publications presentations
   06_pilotage/        suivi_projet.md (tâches et journal)
   07_<sujet>/ (optionnel)        99_archives/
 ```
@@ -36,6 +37,9 @@ Ce skill fait partie du plugin `audiar` (marketplace `audiar-ia`). Les scripts e
 `01_data/terrain_entretiens/` : projets avec observations de terrain, relevés ou entretiens (`creer_projet.py --terrain`). Une ligne par fichier dans `index_terrain_entretiens.md` : date, interlocuteur (fonction, pas le nom), thème, sensibilité. Comptes rendus nominatifs = « potentiellement sensible » : accord de l'utilisateur, puis version anonymisée (codes E01, E02…) ; fichiers nommés `AAAA_MM_JJ_code`, jamais par nom de personne.
 
 `02_methode/cadrage/` : documents reçus qui s'imposent à l'étude (lettre de commande du partenaire, fiche projet Audiar, extrait du programme de travail avec le code projet, cahier des charges, documents de planification, textes réglementaires). `03_benchmark/` : ce que d'autres ont fait.
+
+`05_productions/` : rendus rangés en miroir de `01_data`, `05_productions/<type>/<theme>/<sous_theme>/<production>/`. `<type>` : `dataviz`, `cartes`, `tableaux_bord`, `redaction_publications` ou `presentations`. `<theme>` : le même nom que dans `01_data`. `<sous_theme>` : libre et facultatif (`<type>/<theme>/<production>/` reste valable), nom court pour tenir sous 260 caractères. Rendu qui croise plusieurs thèmes : `<type>/_synthese/<production>/`. La production se nomme `AAAA_MM_sujet_vNN` (dossier ou fichier). Exemple : `05_productions/dataviz/accueil_etudiants/logement_etudiant/2026_12_loyer_median_t1_metropoles_2023_v01/`.
+**Consigne : un nouveau rendu va dans `05_productions/<type>/<theme>/<sous_theme>/`, en miroir de `01_data`, jamais posé directement dans `<type>/`.** Les projets plus anciens, à plat, restent valables (avertissement seulement) : ne déplacer leurs rendus qu'après validation d'un tableau « ancien chemin, nouveau chemin ».
 
 ## Créer un projet
 
@@ -50,7 +54,7 @@ Ce skill fait partie du plugin `audiar` (marketplace `audiar-ia`). Les scripts e
    - rangement des données : par thème (sujet d'analyse : `emploi` réunit Urssaf et GIP-MDS, `entreprises` contient Sirene) ou par source (`urssaf`, `gip_mds`, `sirene`). Proposer les deux noms de dossiers déduits des réponses, pour que l'utilisateur choisisse ;
    - autre chose à savoir (contraintes, documents de cadrage déjà reçus).
    Selon le rangement choisi, les dossiers de données portent un nom de thème ou de source (minuscules, chiffres, `_`, 20 caractères au plus) ; dans la suite, `<theme>` désigne ce nom. Noter le choix dans la section « Projet » d'`AGENTS.md`. Sans réponse, ranger par thème. Ne pas demander s'il faut un sous-projet ou un dossier terrain, ni annoncer ce qui n'a pas été créé : terrain selon la réponse, sous-projet seulement si les réponses le suggèrent.
-2. Lancer `python "${CLAUDE_PLUGIN_ROOT}/scripts/creer_projet.py" "<dossier>" --nom "<nom>" --themes a,b [--sous-projet sujet] [--terrain]`.
+2. Lancer `python "${CLAUDE_PLUGIN_ROOT}/scripts/creer_projet.py" "<dossier>" --nom "<nom>" --themes a,b [--sous-projet sujet] [--terrain]`. Il crée aussi, pour chaque thème, `05_productions/<type>/<theme>/` (cinq types) et `05_productions/<type>/_synthese/`.
 3. Remplir aussitôt, sans redemander d'accord, à partir des réponses : section « Projet » d'`AGENTS.md` (résumé court : objet, code projet, commanditaire, périmètre) ; `02_methode/projet.md` (commande, contexte, livrables, destinataires) ; `02_methode/regles_methode.md` (périmètre géographique et temporel) ; `01_data/index_donnees.md` (une ligne par source connue, avec sa sensibilité) ; `06_pilotage/suivi_projet.md` (premières tâches et échéances, demandes de données, questions ouvertes). Ce qui n'est pas connu reste « à compléter ». Proposer ensuite la section « Skills » d'`AGENTS.md` d'après les productions attendues.
 4. Lancer `python "${CLAUDE_PLUGIN_ROOT}/scripts/verifier_projet.py" "<dossier>"` : 0 erreur attendue.
 5. Si le projet a été créé ailleurs que dans le dossier de la session : dire à l'utilisateur d'ouvrir une nouvelle session Claude Code dans le dossier du projet pour y travailler : c'est là qu'`AGENTS.md` est lu et que le contrôle de fin de réponse s'applique. Le contrôle vérifie le dossier dans lequel la session est ouverte, pas un projet créé ailleurs depuis cette session.
@@ -73,6 +77,7 @@ L'organisation type vise la plupart des études ; elle n'est pas figée. Quand u
 3. Déclarer l'écart dans la section « Écarts à l'organisation type » d'`AGENTS.md` (chemin, rôle, index ou suivi). Sans cela, `verifier_projet.py` avertit, sans bloquer.
 4. Un nouveau dossier racine prend un numéro à partir de 08, avant `99_archives` (07 est réservé aux sous-projets). Ne jamais renommer ni supprimer un dossier du socle.
 5. Un dossier qui contient des rendus reste suivi dans `suivi_productions.md` ; un dossier de données reçues reste en lecture seule et décrit dans `index_donnees.md`.
+6. Sous-thème de `05_productions/<type>/<theme>/` : niveau libre et facultatif, nom court, sans accent ni espace, qui suit le découpage du thème dans `01_data` (par exemple `logement_etudiant`). Le créer avec le rendu, sans accord préalable ni déclaration : ce n'est pas un écart.
 
 Un écart qui revient dans plusieurs projets est un signal : le signaler à l'utilisateur pour qu'il envisage de l'intégrer au socle.
 
@@ -84,7 +89,7 @@ Un écart qui revient dans plusieurs projets est un signal : le signaler à l'ut
 
 1. Lister l'existant. Proposer un tableau « ancien chemin, nouveau chemin ». Ne rien déplacer avant validation de l'utilisateur.
 2. `creer_projet.py "<dossier>" --completer --themes ... [--terrain]` ajoute ce qui manque sans rien écraser.
-3. Déplacer, puis corriger les chemins en dur : scripts, `AGENTS.md`, projet `.qgz`, requêtes SQL, raccourcis.
+3. Déplacer, puis corriger les chemins en dur : scripts, `AGENTS.md`, projet `.qgz`, requêtes SQL, raccourcis. Rendus à plat dans `05_productions/<type>/` : les proposer en miroir (`<type>/<theme>/<sous_theme>/`) dans le même tableau.
 4. Remplir les index, lancer la vérification.
 
 Ne jamais déplacer `.git`, `.claude/`, `.mcp.json`, `CLAUDE.md`, `AGENTS.md`.
@@ -96,7 +101,7 @@ Après toute création, modification, suppression ou archivage, dans la même op
 | Changement | Index à mettre à jour |
 |---|---|
 | Source ou thème de données | `01_data/index_donnees.md` (section `## <theme>`) |
-| Production de `05_productions` | `05_productions/suivi_productions.md` |
+| Production de `05_productions` | `05_productions/suivi_productions.md` ; le rendu est rangé dans `05_productions/<type>/<theme>/<sous_theme>/` |
 | Document de benchmark | `03_benchmark/_recap_benchmark.xlsx` |
 | Entretien, observation, relevé de terrain | `01_data/terrain_entretiens/index_terrain_entretiens.md` |
 | Décision qui change la méthode | `02_methode/regles_methode.md` |
@@ -112,7 +117,7 @@ Puis lancer `completer_index.py` (ajoute les sections de thème et les lignes de
 ## Ce que vérifie `verifier_projet.py`
 
 - Erreurs : dossier ou index manquant ; `CLAUDE.md` sans `@AGENTS.md` ; thème de `01_data` absent d'`index_donnees.md` ; sensibilité autre que `ouverte` ou `potentiellement sensible` ; colonne manquante dans un index ; chemin du suivi introuvable ; rendu sans chemin de script (ni « manuel ») ; fichier de `05_productions` absent du suivi ; statut de tâche invalide ou section Tâches ou Journal manquante dans `suivi_projet.md` ; ligne « à compléter » dans le suivi ; chemin de 260 caractères ou plus ; dossier `tmp/` ; avec `01_data/terrain_entretiens/` : `index_terrain_entretiens.md` absent, fichier de `terrain/` non listé, sensibilité invalide.
-- Avertissements : nom hors règle (thème, production, espace, accent) ; fichier en vrac dans `traite/<theme>/` ou `05_productions/` ; dossier de code sans thème ; production listée sans fichier ; rendu par script sans chemin de données ; thème sans `notes_usage.md` ; source sensible sans métadonnées ; section « Questions ouvertes » ou « Demandes de données » absente ; version de l'organisation type différente de celle du skill ; `AGENTS.md` sans section « Skills » ; PDF de métadonnées sans `.md` ; `.qgz` dans `04_code`.
+- Avertissements : nom hors règle (thème, production, espace, accent) ; fichier en vrac dans `traite/<theme>/` ou `05_productions/` ; production posée directement dans `05_productions/<type>/` (à ranger dans `<type>/<theme>/` ou `<type>/_synthese/`) ; dossier de `05_productions/<type>/` qui n'est ni un thème de `01_data` ni `_synthese` ; dossier de code sans thème ; production listée sans fichier ; rendu par script sans chemin de données ; thème sans `notes_usage.md` ; source sensible sans métadonnées ; section « Questions ouvertes » ou « Demandes de données » absente ; version de l'organisation type différente de celle du skill ; `AGENTS.md` sans section « Skills » ; PDF de métadonnées sans `.md` ; `.qgz` dans `04_code`.
 
 ## Pièges
 

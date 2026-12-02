@@ -32,6 +32,17 @@ Dans une session, les commandes équivalentes sont `/plugin marketplace add <che
 
 Avec un marketplace local, le plugin est lu sur place : une modification du dossier est prise en compte au démarrage suivant d'une session, sans réinstaller.
 
+## Mettre à jour
+
+Quand une nouvelle version est publiée (journal : `CHANGELOG.md`) :
+
+```
+claude plugin marketplace update audiar-ia
+claude plugin update audiar@audiar-ia
+```
+
+Redémarrer ensuite Claude Code (nouvelle session). Les projets déjà créés ne sont pas modifiés : `verifier_projet.py` avertit quand leur version est plus ancienne que celle du plugin.
+
 ## Essayer sans installer
 
 ```

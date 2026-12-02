@@ -2,6 +2,13 @@
 
 La version courante est dans le fichier `VERSION`. Chaque projet note dans `AGENTS.md` la version avec laquelle il a été créé ; `verifier_projet.py` avertit quand elle diffère de celle du skill installé.
 
+## 2.3.0 (décembre 2026)
+
+- Rendus en miroir de `01_data` : `05_productions/<type>/<theme>/<sous_theme>/<production>/`, avec `<type>` parmi `dataviz`, `cartes`, `tableaux_bord`, `redaction_publications`, `presentations`. Le niveau `<sous_theme>` est libre et facultatif ; un rendu qui croise plusieurs thèmes va dans `<type>/_synthese/`. `creer_projet.py` crée `<type>/<theme>/` pour chaque thème et `<type>/_synthese/` ; avec `--completer`, il ne déplace rien.
+- `verifier_projet.py` avertit (jamais d'erreur : les projets à plat restent valables) d'une production posée directement dans `05_productions/<type>/` et d'un dossier de ce niveau qui n'est ni un thème de `01_data` ni `_synthese`.
+- `completer_index.py` lit le nom de la production à n'importe quelle profondeur (premier dossier ou fichier au nommage `AAAA_MM_sujet_vNN`) : il ne crée plus de ligne « à compléter » au nom du thème ou du sous-thème. Une telle ligne déjà présente se supprime à la main.
+- Projets existants : rien n'est déplacé ; proposer le rangement en miroir dans un tableau « ancien chemin, nouveau chemin ».
+
 ## 2.2.0 (novembre 2026)
 
 - Rangement des données au choix : l'entretien de démarrage demande s'il faut ranger les données par thème (sujet d'analyse, plusieurs sources par dossier) ou par source, en proposant les noms de dossiers déduits des réponses. Le choix est noté dans la section « Projet » d'`AGENTS.md` ; par défaut, par thème.

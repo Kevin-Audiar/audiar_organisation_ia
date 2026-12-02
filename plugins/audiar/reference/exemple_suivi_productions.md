@@ -4,6 +4,8 @@ Exemple fictif, sans données réelles. Projet : mobilités domicile-travail. Do
 
 Une ligne par rendu de `05_productions` (pas les fichiers de `01_data/traite`). Une section par thème, plus « Synthèses et rendus » pour ce qui croise plusieurs thèmes.
 
+Rangement en miroir de `01_data` : `05_productions/cartes/navettes/flux/2026_11_flux_domicile_travail_v02/` (sous-thème facultatif), `05_productions/dataviz/modes/2026_11_modes_transport_epci_v01/`, `05_productions/tableaux_bord/_synthese/2026_11_mobilites_tdb_v01/` (rendu qui croise plusieurs thèmes).
+
 Chemins : Script depuis `04_code/`, Données et Analyse depuis `01_data/`, Référence depuis la racine du projet ; plusieurs chemins séparés par des virgules ; `manuel` si fait à la main. État : À jour, À modifier, Archivée.
 
 ## navettes

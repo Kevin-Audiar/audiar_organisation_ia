@@ -177,4 +177,52 @@ with tempfile.TemporaryDirectory() as d:
     code, sortie = lancer(VERIFIER, e)
     assert code == 0 and "non déclaré" not in sortie, sortie
 
+    # 10. Rendus en miroir de 01_data : 05_productions/<type>/<theme>/[<sous_theme>/]<production> ; le rangement à plat
+    # (projets existants) reste valable, avec un avertissement.
+    m = Path(d) / "etude_miroir"
+    code, sortie = lancer(CREER, m, "--nom", "Étude miroir", "--themes", "navettes,modes")
+    assert code == 0, sortie
+    for type_ in ("dataviz", "cartes", "tableaux_bord", "redaction_publications", "presentations"):
+        for sous in ("navettes", "modes", "_synthese"):
+            assert (m / "05_productions" / type_ / sous).is_dir(), (type_, sous)
+    code, sortie = lancer(VERIFIER, m)
+    assert code == 0 and "05_productions" not in sortie, sortie  # projet neuf : aucun avertissement sur les rendus
+    (m / "04_code/python/navettes/03_carte.py").write_text("", encoding="utf-8")
+    (m / "01_data/traite/navettes/tables/2022_actifs.csv").write_text("", encoding="utf-8")
+
+    def ligne_suivi(nom):
+        return (f"| {nom} | Carte test | Carte | python/navettes/03_carte.py | traite/navettes/tables/2022_actifs.csv "
+                "| | gabarit_carte | | v01 | À jour | 2026-12-01 |" + NL)
+
+    miroir = m / "05_productions/cartes/navettes/flux/2026_12_miroir_v01"  # <type>/<theme>/<sous_theme>/<production>/
+    miroir.mkdir(parents=True)
+    (miroir / "carte.png").write_bytes(b"")
+    (m / "05_productions/cartes/navettes/2026_12_sans_sous_theme_v01.png").write_bytes(b"")  # niveau sous-thème facultatif
+    (m / "05_productions/cartes/2026_12_plat_v01.png").write_bytes(b"")  # ancien rangement, à plat
+    (m / "05_productions/cartes/inconnu").mkdir()  # ni un thème ni _synthese
+    (m / "05_productions/cartes/inconnu/2026_12_autre_v01.png").write_bytes(b"")
+    suivi_m = m / "05_productions/suivi_productions.md"
+    noms = ("2026_12_miroir_v01", "2026_12_sans_sous_theme_v01", "2026_12_plat_v01", "2026_12_autre_v01")
+    suivi_m.write_text(suivi_m.read_text(encoding="utf-8").replace(
+        "## navettes" + NL + NL + ENTETE, "## navettes" + NL + NL + ENTETE + "".join(ligne_suivi(n) for n in noms)), encoding="utf-8")
+    code, sortie = lancer(VERIFIER, m)
+    assert code == 0 and "ERREUR" not in sortie, sortie  # le rangement à plat ne casse rien : avertissements seulement
+    assert "05_productions/cartes/2026_12_plat_v01.png : production posée dans cartes/" in sortie, sortie
+    assert "05_productions/cartes/inconnu/ : ni un thème de 01_data ni _synthese" in sortie, sortie
+    assert "miroir" not in sortie and "sans_sous_theme" not in sortie, sortie  # rangés dans un thème : rien à signaler
+    # Une production non listée, enfouie sous <type>/<theme>/<sous_theme>/, est reconnue sous son nom (pas celui du thème).
+    profond = m / "05_productions/dataviz/modes/logement/2026_12_nouveau_v01"
+    profond.mkdir(parents=True)
+    (profond / "graphique.png").write_bytes(b"")
+    code, sortie = lancer(VERIFIER, m)
+    assert code == 1 and "05_productions/dataviz/modes/logement/2026_12_nouveau_v01/graphique.png absent du suivi" in sortie, sortie
+    code, sortie = lancer(ICI / "completer_index.py", m)
+    assert code == 0 and "« 2026_12_nouveau_v01 »" in sortie, sortie
+    texte = suivi_m.read_text(encoding="utf-8")
+    assert "| 2026_12_nouveau_v01 | à compléter | Graphique |" in texte and "| modes |" not in texte and "| logement |" not in texte
+    # --completer ne déplace rien : le rendu à plat reste où il est.
+    code, sortie = lancer(CREER, m, "--completer", "--themes", "emploi")
+    assert code == 0 and (m / "05_productions/cartes/2026_12_plat_v01.png").is_file(), sortie
+    assert (m / "05_productions/cartes/emploi").is_dir(), sortie
+
 print("OK")

@@ -16,7 +16,8 @@ import sys
 from pathlib import Path
 
 from verifier_projet import (A_COMPLETER, COLONNES_DONNEES, COLONNES_SUIVI, INDEX, SECTION_A_CLASSER, cellules,
-                             est_separateur, lire, sections, sous_dossiers, tables_markdown)
+                             est_separateur, lire, nom_production, sections, sous_dossiers, tables_markdown,
+                             themes_donnees)
 
 TYPES = {"dataviz": "Graphique", "cartes": "Carte", "tableaux_bord": "Tableau de bord",
          "redaction_publications": "Rédaction", "presentations": "Présentation"}
@@ -32,15 +33,15 @@ def ligne_tableau(valeurs: list[str]) -> str:
 
 
 def productions_sur_disque(racine: Path) -> dict[str, str]:
-    """Nom de production -> sous-dossier de 05_productions (un dossier imbriqué compte pour une production)."""
+    """Nom de production -> type de 05_productions. Le nom est lu à n'importe quelle profondeur
+    (<type>/<theme>/<sous_theme>/<production>/, ou à plat), voir nom_production."""
     trouvees: dict[str, str] = {}
+    themes = themes_donnees(racine)
     for sous in sous_dossiers(racine / "05_productions"):
         for f in sorted(sous.rglob("*")):
             if not f.is_file() or f.name.startswith(("~$", ".")):
                 continue
-            relatif = f.relative_to(sous)
-            nom = relatif.parts[0] if len(relatif.parts) > 1 else f.stem
-            trouvees.setdefault(nom, sous.name)
+            trouvees.setdefault(nom_production(f.relative_to(sous).parts, themes), sous.name)
     return trouvees
 
 

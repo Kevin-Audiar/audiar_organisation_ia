@@ -5,6 +5,7 @@ Usage :
   python creer_projet.py <dossier> --nom "Nom du projet" --themes emploi,population
   python creer_projet.py <dossier> --completer [--themes nouveau_theme]
       ajoute à un projet existant ce qui manque, sans rien écraser ni déplacer
+  chaque thème crée aussi 05_productions/<type>/<theme>/ (5 types de rendus) ; _synthese/ est créé sous chaque type
   option --terrain : crée aussi 01_data/terrain_entretiens/ (observations, entretiens) et son index_terrain_entretiens.md
   option --sous-projet <sujet> : crée aussi un dossier 07_<sujet>/ (numéro libre suivant) avec son LISEZMOI.md
 
@@ -19,7 +20,8 @@ import shutil
 import sys
 from pathlib import Path
 
-from verifier_projet import COLONNES_DONNEES, COLONNES_SUIVI, DOSSIERS, INDEX, INDEX_TERRAIN, NOM_THEME, SOUS_DOSSIERS_TERRAIN
+from verifier_projet import (COLONNES_DONNEES, COLONNES_SUIVI, DOSSIERS, INDEX, INDEX_TERRAIN, NOM_THEME,
+                             SOUS_DOSSIERS_TERRAIN, TYPES_PRODUCTION)
 
 RACINE_SKILL = Path(__file__).resolve().parent.parent
 GABARITS = RACINE_SKILL / "gabarits"
@@ -47,7 +49,8 @@ def sections(noms: list[str], colonnes: list[str]) -> str:
 
 def dossiers_theme(t: str) -> list[str]:
     return [f"01_data/brut/{t}", f"01_data/traite/{t}/tables", f"01_data/traite/{t}/geo",
-            f"01_data/analyse/{t}", f"01_data/metadonnees/{t}", f"04_code/python/{t}", f"04_code/sql/{t}"]
+            f"01_data/analyse/{t}", f"01_data/metadonnees/{t}", f"04_code/python/{t}", f"04_code/sql/{t}",
+            *[f"05_productions/{ty}/{t}" for ty in TYPES_PRODUCTION]]  # rendus en miroir de 01_data
 
 
 def rendre(texte: str, valeurs: dict[str, str]) -> str:
@@ -97,7 +100,8 @@ def main() -> int:
     ) if terrain else ""
     crees: list[str] = []
     dossiers_terrain = [f"01_data/terrain_entretiens/{x}" for x in SOUS_DOSSIERS_TERRAIN] if terrain else []
-    for d in DOSSIERS + dossiers_terrain + [x for t in themes for x in dossiers_theme(t)]:
+    synthese = [f"05_productions/{ty}/_synthese" for ty in TYPES_PRODUCTION]  # rendus qui croisent plusieurs thèmes
+    for d in DOSSIERS + dossiers_terrain + synthese + [x for t in themes for x in dossiers_theme(t)]:
         chemin = racine / d
         if not chemin.exists():
             chemin.mkdir(parents=True)
