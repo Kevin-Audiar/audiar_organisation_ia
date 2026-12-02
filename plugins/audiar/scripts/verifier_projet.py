@@ -230,15 +230,16 @@ def nom_production(parties: tuple[str, ...], themes: set[str]) -> str:
     """Nom de la production d'un fichier de 05_productions/<type>/, d'après son chemin sous <type>/ (dossiers, puis fichier).
 
     Premier élément qui suit le nommage AAAA_MM_sujet_vNN (dossier, ou nom du fichier sans extension), à n'importe
-    quelle profondeur. À défaut, comme avant le miroir : dossier de premier niveau, sinon nom du fichier,
-    après le dossier de thème ou _synthese.
+    quelle profondeur. À défaut : en miroir (premier dossier = thème ou _synthese), le fichier s'il est posé dans le
+    dossier du thème, sinon le dossier qui le contient directement ; à plat (rangement d'avant le miroir), le dossier
+    de premier niveau, sinon le fichier.
     """
     elements = [*parties[:-1], Path(parties[-1]).stem]
     for e in elements:
         if NOM_PRODUCTION.match(e):
             return e
     if len(parties) > 1 and parties[0] in themes | DOSSIERS_TRANSVERSAUX:
-        elements = elements[1:]
+        return elements[-1] if len(parties) == 2 else elements[-2]
     return elements[0]
 
 

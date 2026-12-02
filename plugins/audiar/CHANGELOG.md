@@ -2,6 +2,10 @@
 
 La version courante est dans le fichier `VERSION`. Chaque projet note dans `AGENTS.md` la version avec laquelle il a été créé ; `verifier_projet.py` avertit quand elle diffère de celle du skill installé.
 
+## 2.3.1 (décembre 2026)
+
+- `completer_index.py` : en miroir, un rendu au nom hors règle est rattaché au dossier qui le contient directement, pas au sous-thème ; tests ajoutés pour `_synthese` et ce cas.
+
 ## 2.3.0 (décembre 2026)
 
 - Rendus en miroir de `01_data` : `05_productions/<type>/<theme>/<sous_theme>/<production>/`, avec `<type>` parmi `dataviz`, `cartes`, `tableaux_bord`, `redaction_publications`, `presentations`. Le niveau `<sous_theme>` est libre et facultatif ; un rendu qui croise plusieurs thèmes va dans `<type>/_synthese/`. `creer_projet.py` crée `<type>/<theme>/` pour chaque thème et `<type>/_synthese/` ; avec `--completer`, il ne déplace rien.

@@ -220,6 +220,23 @@ with tempfile.TemporaryDirectory() as d:
     assert code == 0 and "« 2026_12_nouveau_v01 »" in sortie, sortie
     texte = suivi_m.read_text(encoding="utf-8")
     assert "| 2026_12_nouveau_v01 | à compléter | Graphique |" in texte and "| modes |" not in texte and "| logement |" not in texte
+    # Rendu qui croise plusieurs thèmes : <type>/_synthese/<production>/ ; nom hors règle : le dossier qui contient le fichier.
+    synthese = m / "05_productions/tableaux_bord/_synthese/2026_12_synthese_v01"
+    synthese.mkdir(parents=True)
+    (synthese / "tdb.xlsx").write_bytes(b"")
+    libre = m / "05_productions/presentations/navettes/copil/support_libre"  # hors nommage : <sous_theme>/<dossier>/fichier
+    libre.mkdir(parents=True)
+    (libre / "support.pptx").write_bytes(b"")
+    code, sortie = lancer(ICI / "completer_index.py", m)
+    assert code == 0 and "« 2026_12_synthese_v01 »" in sortie and "« support_libre »" in sortie, sortie
+    assert "« copil »" not in sortie and "« navettes »" not in sortie and "« _synthese »" not in sortie, sortie
+    texte = suivi_m.read_text(encoding="utf-8")
+    assert "| 2026_12_synthese_v01 | à compléter | Tableau de bord |" in texte, texte
+    assert "| support_libre | à compléter | Présentation | manuel |" in texte, texte
+    code, sortie = lancer(VERIFIER, m)
+    assert code == 1 and sortie.count("ligne pré-remplie à compléter") == 3, sortie  # nouveau, synthese, support_libre : pas de faux thème
+    code, sortie = lancer(ICI / "completer_index.py", m)
+    assert code == 0 and "0 modification" in sortie, sortie  # idempotent
     # --completer ne déplace rien : le rendu à plat reste où il est.
     code, sortie = lancer(CREER, m, "--completer", "--themes", "emploi")
     assert code == 0 and (m / "05_productions/cartes/2026_12_plat_v01.png").is_file(), sortie
